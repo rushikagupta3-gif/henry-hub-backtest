@@ -15,7 +15,7 @@ henry-hub-backtest/
 │   └── processed/         # point-in-time table, rebuildable from raw/
 ├── src/
 │   ├── download.py        # 1: fetch + cache the three sources
-│   ├── calendar.py        # 1: when each observation became public
+│   ├── release_calendar.py # 1: when each observation became public
 │   ├── dataset.py         # 1: join sources "as of" each decision time
 │   ├── features.py        # 2: storage surprise, HDD/CDD anomaly, momentum
 │   ├── models.py          # 3: ridge, then gradient boosting
