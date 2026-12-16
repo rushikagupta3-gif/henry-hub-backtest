@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src import features as ft
 from src.dataset import PROCESSED
 from src.models import FEATURES, MODELS
 
@@ -128,12 +129,22 @@ def load_data():
     return data.sort_values("decision_time").reset_index(drop=True)
 
 
-def log_trial(name, model, sharpe):
-    """Append this model configuration to the trial log, unless this exact
-    configuration is already there. Stage 4 needs to know how many we tried."""
-    config = json.dumps({
+def trial_config(model):
+    """Everything we could tune to get a different backtest result. Changing any
+    of these and re-running counts as a new trial."""
+    return json.dumps({
         "model": repr(model), "features": FEATURES, "min_train": MIN_TRAIN,
+        "cost_bps": COST_BPS,
+        "seasonal_years": ft.SEASONAL_YEARS, "norm_years": ft.NORM_YEARS,
+        "weather_days": ft.WEATHER_DAYS, "momentum_days": ft.MOMENTUM_DAYS,
+        "base_temp_f": ft.BASE_TEMP_F,
     }, sort_keys=True)
+
+
+def log_trial(name, model, sharpe):
+    """Append this configuration to the trial log, unless this exact configuration
+    is already there. Stage 4 needs to know how many we tried."""
+    config = trial_config(model)
     old = pd.read_csv(TRIALS) if TRIALS.exists() else pd.DataFrame(columns=["config"])
     if config in set(old["config"]):
         return

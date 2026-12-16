@@ -1,0 +1,4 @@
+strategy,net_sharpe,permutation_p,bonferroni_p,deflated_sharpe,deflated_sharpe_if_normal,signal
+ridge,0.5718,0.0644,0.1288,0.9618,0.8227,False
+gradient_boosting,-0.105,0.754,1.0,0.1966,0.2161,False
+buy_and_hold,0.5814,,,0.9674,0.8289,

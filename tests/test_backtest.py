@@ -71,6 +71,28 @@ def test_sharpe_without_largest_moves_drops_by_absolute_size():
     assert bt.sharpe_without_largest_moves(pnl, returns, 0) == pytest.approx(bt.sharpe_ratio(pnl))
 
 
+# --- the trial log ------------------------------------------------------------------
+
+def test_rerunning_the_same_configuration_is_not_a_new_trial(tmp_path, monkeypatch):
+    monkeypatch.setattr(bt, "TRIALS", tmp_path / "trials.csv")
+    bt.log_trial("ridge", MODELS["ridge"](), 0.5)
+    bt.log_trial("ridge", MODELS["ridge"](), 0.5)
+    assert len(pd.read_csv(bt.TRIALS)) == 1
+
+
+@pytest.mark.parametrize("module, setting, value", [
+    (bt, "COST_BPS", 5), (bt, "MIN_TRAIN", 200),
+    (bt.ft, "SEASONAL_YEARS", 3), (bt.ft, "NORM_YEARS", 15),
+    (bt.ft, "WEATHER_DAYS", 14), (bt.ft, "MOMENTUM_DAYS", 56), (bt.ft, "BASE_TEMP_F", 60),
+])
+def test_changing_any_setting_is_a_new_trial(tmp_path, monkeypatch, module, setting, value):
+    monkeypatch.setattr(bt, "TRIALS", tmp_path / "trials.csv")
+    bt.log_trial("ridge", MODELS["ridge"](), 0.5)
+    monkeypatch.setattr(module, setting, value)
+    bt.log_trial("ridge", MODELS["ridge"](), 0.9)
+    assert len(pd.read_csv(bt.TRIALS)) == 2
+
+
 # --- the gap between train and test -------------------------------------------------
 
 def synthetic_data(n=120, signal=0.0):
