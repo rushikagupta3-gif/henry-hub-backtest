@@ -1,0 +1,5 @@
+strategy,0 bps,10 bps,20 bps,50 bps
+ridge,0.592,0.582,0.572,0.542
+gradient_boosting,-0.087,-0.096,-0.105,-0.131
+momentum,-0.506,-0.512,-0.518,-0.536
+buy_and_hold,0.582,0.581,0.581,0.581

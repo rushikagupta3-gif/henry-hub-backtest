@@ -1,0 +1,5 @@
+strategy,sharpe,annual_return,max_drawdown,annual_turnover,hit_rate
+ridge,0.572,2.323,1.763,40.479,0.523
+gradient_boosting,-0.105,-0.428,10.115,35.808,0.529
+momentum,-0.518,-2.106,14.07,23.665,0.512
+buy_and_hold,0.581,2.362,1.643,0.311,0.547
