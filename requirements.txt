@@ -1,5 +1,5 @@
 numpy>=2.0
-pandas>=2.2
+pandas>=2.2,<4   # pandas 4 drops the xlrd reader we use for EIA's .xls file
 scikit-learn>=1.6
 matplotlib>=3.9
 pytest>=8
